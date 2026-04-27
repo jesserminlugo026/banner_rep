@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index Html</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Times New Roman', Times, serif; /* Initial font shown in the first screenshot */
+        }
+        
+        /* The main blue background container */
+        .main-container {
+            background-color: #26a3cb; /* Matched to the screenshot's blue */
+            padding: 20px;
+            min-height: 50vh;
+            /* Applying styles here so the font/bold buttons can cascade down easily */
+        }
+        
+        /* The yellow banner box */
+        .yellow-box {
+            background-color: #fbf6cc; /* Matched to the screenshot's pale yellow */
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #26a3cb; /* Slight edge matching the cropped view */
+        }
+        
+        .yellow-box h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .yellow-box p {
+            margin: 0 0 10px 0;
+        }
+        
+        .yellow-box ul {
+            margin: 0;
+            padding-left: 40px;
+        }
+        
+        .yellow-box li {
+            margin-bottom: 3px;
+        }
+
+        /* Input field area */
+        .input-area {
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        
+        .input-area input {
+            padding: 2px 5px;
+        }
+
+        /* Buttons matching the default browser button look in the image */
+        .button-group button {
+            padding: 5px 10px;
+            margin-right: 5px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border: 1px solid #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container" id="contentContainer">
+        
+        <div class="yellow-box">
+            <h2>Hi there! I'm Jess Lugo</h2>
+            <p>Things I want to do in my lifetime:</p>
+            <ul id="myList">
+                <li>Travel to Norway</li>
+                <li>Master NASM Assembly</li>
+                <li>Make Everyone Watch Fate/Stay night</li>
+            </ul>
+        </div>
+
+        <div class="input-area">
+            <label for="newItem">Add New: </label>
+            <input type="text" id="newItem">
+        </div>
+
+        <div class="button-group">
+            <button id="addBtn">Add new item on the list</button>
+            <button id="fontBtn">Change font family</button>
+            <button id="boldBtn">Make items bold</button>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Target elements
+        const list = document.getElementById('myList');
+        const input = document.getElementById('newItem');
+        const container = document.getElementById('contentContainer');
+        
+        // 2. Add new item functionality
+        document.getElementById('addBtn').addEventListener('click', function() {
+            const itemText = input.value.trim();
+            if (itemText !== "") {
+                const newLi = document.createElement('li');
+                newLi.textContent = itemText;
+                list.appendChild(newLi);
+                input.value = ""; // Clear the input field after adding
+            }
+        });
+
+        // 3. Change font family functionality (Serif to Sans-Serif)
+        let isSansSerif = false;
+        document.getElementById('fontBtn').addEventListener('click', function() {
+            isSansSerif = !isSansSerif;
+            // Applies Arial to the whole container to match your bottom screenshots
+            container.style.fontFamily = isSansSerif ? "Arial, sans-serif" : "'Times New Roman', Times, serif";
+        });
+
+        // 4. Make items bold functionality
+        let isBold = false;
+        document.getElementById('boldBtn').addEventListener('click', function() {
+            isBold = !isBold;
+            // Applies bold weight to the whole container to match your screenshots
+            container.style.fontWeight = isBold ? "bold" : "normal";
+        });
+    </script>
+
+</body>
+</html>
